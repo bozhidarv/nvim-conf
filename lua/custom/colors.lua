@@ -12,6 +12,25 @@ if isTransparent() then
   vim.api.nvim_set_hl(0, 'NormalFloat', { bg = 'none' })
 end
 
+local colors_bg = vim.api.nvim_get_hl(0, {
+  name = 'Normal'
+}).bg
+
+function ToggleTransparency()
+  vim.g.transparent_enabled = not vim.g.transparent_enabled
+
+  local bg = vim.g.transparent_enabled and 'NONE' or colors_bg
+
+  vim.api.nvim_set_hl(0, 'Normal', { bg = bg })
+  -- vim.api.nvim_set_hl(0, 'NormalFloat', { bg =  })
+
+  print('Transparency ' .. (vim.g.transparent_enabled and 'enabled' or 'disabled'))
+end
+
+if colorscheme == 'tomorrow-night' then
+  vim.keymap.set('n', '<leader>uo', ToggleTransparency)
+end
+
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()
 vim.api.nvim_create_autocmd('TextYankPost', {

@@ -5,8 +5,9 @@ vim.g.maplocalleader = ' '
 vim.opt.clipboard = 'unnamedplus'
 vim.opt.hidden = true
 
--- Set terminal to pwsh for windows
+vim.g.transparent_enabled = false
 
+-- Set terminal to pwsh for windows
 if vim.fn.has 'win32' == 1 then
   local powershell_options = {
     shell = 'pwsh',
