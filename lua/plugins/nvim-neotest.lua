@@ -9,9 +9,8 @@ add {
     'antoinemadec/FixCursorHold.nvim',
     'nvim-treesitter/nvim-treesitter',
     'Issafalcon/neotest-dotnet',
-    'vim-test/vim-test',
-    'nvim-neotest/neotest-vim-test',
-    'lawrence-laz/neotest-zig',
+    -- 'lawrence-laz/neotest-zig',
+    'StephanMoeller/neotest-zig',
     'mrcjkb/rustaceanvim',
   },
 }
@@ -26,25 +25,33 @@ add {
   },
 }
 
+add {
+  source = 'nvim-neotest/neotest-vim-test',
+  depends = {
+    'vim-test/vim-test',
+  },
+}
+
 require('neotest').setup {
+  log_level = vim.log.levels.TRACE,
   adapters = {
     -- require 'neotest-rust' {
     --   args = { '--no-capture' },
     --   dap_adapter = 'codelldb',
     -- },
+    -- require 'neotest-vim-test' { allow_filetypes = { 'zig' } },
     require 'neotest-dotnet' {
       dap = { adapter_name = 'coreclr' },
     },
     require 'rustaceanvim.neotest',
-    require 'neotest-vim-test' { ignore_filetypes = { 'rust', 'cs', 'zig' } },
     require 'neotest-zig' {
       dap = {
         adapter = 'codelldb',
       },
     },
-    require 'neotest-java' {
-      junit_jar = nil,
-      incremental_build = true,
-    },
+    -- require 'neotest-java' {
+    --   junit_jar = nil,
+    --   incremental_build = true,
+    -- },
   },
 }

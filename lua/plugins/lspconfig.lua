@@ -26,9 +26,10 @@ local LSP_SERVERS = {
   'lemminx',
   'cmake',
   'ols',
-  'pylsp',
+  -- 'pylsp',
+  'pyright',
   'sourcekit',
-  'templ'
+  'templ',
 }
 
 add {

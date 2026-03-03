@@ -1,3 +1,3 @@
-MiniDeps.add {
-  source = 'github/copilot.vim',
-}
+-- MiniDeps.add {
+--   source = 'github/copilot.vim',
+-- }

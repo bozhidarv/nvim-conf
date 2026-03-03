@@ -123,7 +123,7 @@ if vim.g.noplugins ~= true then
   --#endregion
 
   --#region lf.nvim
-  vim.keymap.set('n', '<leader>e', '<Cmd>Lf<CR>', { desc = 'Open lf.nvim' })
+  vim.keymap.set('n', '<leader>e', '<CMD>Oil<CR>', { desc = 'Open oil.nvim' })
   --#endregion
 
   --#region man cWORD
