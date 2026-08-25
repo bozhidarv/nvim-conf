@@ -1,5 +1,12 @@
 require 'options'
 
+if vim.g.neovide then
+  vim.g.neovide_scale_factor = 1
+  vim.g.neovide_refresh_rate = 140
+  vim.g.neovide_refresh_rate_idle = 5
+  vim.o.guifont = 'JetBrains Mono Frozen,Symbols Nerd Font,Font Awesome 6 Free,Font Awesome 6 Brands,Material Icons:h12' -- text below applies for VimScript
+end
+
 if vim.g.noplugins ~= true then
   local path_package = vim.fn.stdpath 'data' .. '/site/'
   local mini_path = path_package .. 'pack/deps/start/mini.nvim'

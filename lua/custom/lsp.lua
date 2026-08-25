@@ -182,19 +182,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_codeLens) then
-      vim.api.nvim_create_autocmd({ 'BufEnter', 'CursorHold', 'InsertLeave' }, {
-        group = vim.api.nvim_create_augroup('refresh-codelens', { clear = true }),
-        callback = function(e)
-          vim.lsp.codelens.refresh { bufnr = e.buf }
-        end,
-      })
+      vim.lsp.codelens.enable(true, { bufnr = bufnr })
+      -- vim.api.nvim_create_autocmd({ 'BufEnter', 'CursorHold', 'InsertLeave' }, {
+      --   group = vim.api.nvim_create_augroup('refresh-codelens', { clear = true }),
+      --   callback = function(e) end,
+      -- })
       vim.keymap.set('n', '<leader>cl', vim.lsp.codelens.run, { buffer = bufnr, desc = 'Run current line codelenses' })
-      vim.api.nvim_create_autocmd({ 'BufLeave' }, {
-        group = vim.api.nvim_create_augroup('clear-codelens', { clear = true }),
-        callback = function(e)
-          vim.lsp.codelens.clear(nil, e.buf)
-        end,
-      })
+      -- vim.api.nvim_create_autocmd({ 'BufLeave' }, {
+      --   group = vim.api.nvim_create_augroup('clear-codelens', { clear = true }),
+      --   callback = function(e) end,
+      -- })
     end
   end,
 })

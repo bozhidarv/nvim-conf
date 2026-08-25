@@ -28,7 +28,7 @@ local LSP_SERVERS = {
   'ols',
   -- 'pylsp',
   'pyright',
-  'sourcekit',
+  -- 'sourcekit',
   'templ',
 }
 

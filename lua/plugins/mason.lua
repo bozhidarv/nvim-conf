@@ -72,7 +72,6 @@ local function install(pack, version)
   pack:install { version = version }
 end
 
----comment
 ---@param ensurePacks string[]
 local function syncPackages(ensurePacks)
   local masonReg = require 'mason-registry'
