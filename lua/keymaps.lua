@@ -118,8 +118,14 @@ if vim.g.noplugins ~= true then
   vim.keymap.set('n', '<leader>gs', require('fzf-lua').git_status, { desc = 'Show git status' })
   --#endregion
 
-  --#region undotree
-  vim.keymap.set('n', '<leader>fu', vim.cmd.UndotreeToggle, { desc = 'Open undo tree for current buffer' })
+  vim.keymap.set('n', '<leader>us', function()
+    require('plugins.statusline').toggle()
+  end, { silent = true, desc = 'Toggle custom/default statusline' })
+
+  --#region undotree (built-in `nvim.undotree`)
+  vim.keymap.set('n', '<leader>fu', function()
+    require('undotree').open()
+  end, { desc = 'Toggle undo tree for current buffer' })
   --#endregion
 
   --#region lf.nvim
@@ -135,7 +141,7 @@ if vim.g.noplugins ~= true then
   vim.keymap.set('n', '<leader>gc', ':Neogit commit<CR>', { desc = 'Git commit' })
   vim.keymap.set('n', '<leader>gp', ':Neogit pull<CR>', { desc = 'Git pull' })
   vim.keymap.set('n', '<leader>gP', ':Neogit  push<CR>', { desc = 'Git push' })
-  -- vim.keymap.set('n', '<leader>gb', ':Git blame<CR>', { desc = 'Open git blame' })
+  vim.keymap.set('n', '<leader>gb', require('custom.git_blame').toggle, { desc = 'Toggle inline git blame' })
   vim.keymap.set('n', '<leader>gh', function()
     require('mini.diff').toggle_overlay(0)
   end, { desc = 'Toggle diff overlay' })
@@ -167,11 +173,6 @@ if vim.g.noplugins ~= true then
   vim.keymap.set('n', '<A-k>', ':SmartResizeUp<CR>', { silent = true, desc = 'Resize up' })
   vim.keymap.set('n', '<A-h>', ':SmartResizeLeft<CR>', { silent = true, desc = 'Resize left' })
   vim.keymap.set('n', '<A-l>', ':SmartResizeRight<CR>', { silent = true, desc = 'Resize right' })
-  --#endregion
-
-  --#region Github Copilot
-  vim.keymap.set('i', '<Plug>(vimrc:copilot-dummy-map)', 'copilot#Accept("")', { silent = true, expr = true, desc = 'Copilot dummy accept' })
-  vim.keymap.set('i', '<C-S-j>', '<Plug>(copilot-accept-word)', { silent = true, desc = 'Accept Copilot word' })
   --#endregion
 
   --#region neotest

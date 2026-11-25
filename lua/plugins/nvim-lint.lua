@@ -1,7 +1,3 @@
-MiniDeps.add {
-  source = 'mfussenegger/nvim-lint',
-}
-
 local M = {}
 
 local lint = require 'lint'

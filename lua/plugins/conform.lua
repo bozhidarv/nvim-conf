@@ -1,7 +1,3 @@
-MiniDeps.add {
-  source = 'stevearc/conform.nvim',
-}
-
 require('conform').setup {
   -- Define your formatters
   formatters_by_ft = {
@@ -26,8 +22,13 @@ require('conform').setup {
   default_format_opts = {
     lsp_format = 'fallback',
   },
-  -- Set up format-on-save
-  -- format_on_save = { timeout_ms = 500 },
+  -- Format on save, toggled with `:ToggleFormatOnSave` (off by default)
+  format_on_save = function()
+    if not vim.g.format_on_save then
+      return
+    end
+    return { timeout_ms = 500 }
+  end,
   -- Customize formatters
   formatters = {
     shfmt = {
@@ -44,3 +45,9 @@ require('conform').setup {
     -- },
   },
 }
+
+vim.g.format_on_save = false
+vim.api.nvim_create_user_command('ToggleFormatOnSave', function()
+  vim.g.format_on_save = not vim.g.format_on_save
+  print('Setting autoformatting to: ' .. tostring(vim.g.format_on_save))
+end, {})

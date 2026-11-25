@@ -1,10 +1,3 @@
-MiniDeps.add {
-  source = 'ibhagwan/fzf-lua',
-  depends = {
-    'echasnovski/mini.icons',
-  },
-}
-
 local actions = require 'fzf-lua.actions'
 
 require('fzf-lua').setup {

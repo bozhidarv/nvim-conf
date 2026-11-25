@@ -1,10 +1,3 @@
-MiniDeps.add {
-  source = 'folke/lazydev.nvim',
-  depends = {
-    'justinsgithub/wezterm-types',
-  },
-}
-
 require('lazydev').setup {
   library = {
     -- See the configuration section for more details

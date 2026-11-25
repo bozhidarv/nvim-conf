@@ -1,7 +1,3 @@
-MiniDeps.add {
-  source = 'williamboman/mason.nvim',
-}
-
 local PACKAGES = {
   -- LSP
   'bash-language-server',

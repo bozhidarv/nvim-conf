@@ -72,3 +72,23 @@ MiniStatusline.active = function()
     { hl = mode_hl, strings = { location } },
   }
 end
+
+--#region Toggle between this statusline and Neovim 0.12's default (`<leader>us`)
+-- The 0.12 default shows: file, flags, diagnostics, LSP progress
+-- (`vim.ui.progress_status()`), 'busy' and terminal exit codes.
+local M = {}
+
+local custom_statusline = vim.go.statusline
+
+function M.toggle()
+  if vim.go.statusline == custom_statusline then
+    vim.cmd 'set statusline&'
+    vim.notify 'Statusline: Neovim default'
+  else
+    vim.go.statusline = custom_statusline
+    vim.notify 'Statusline: custom (mini.statusline)'
+  end
+end
+
+return M
+--#endregion

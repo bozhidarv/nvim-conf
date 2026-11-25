@@ -1,13 +1,4 @@
-local add = MiniDeps.add
-
 ---@diagnostic disable: missing-fields
-add {
-  source = 'neovim/nvim-lspconfig',
-  depends = {
-    'mfussenegger/nvim-jdtls',
-  },
-}
-
 ---@type string[]
 local LSP_SERVERS = {
   'gopls',
@@ -30,10 +21,6 @@ local LSP_SERVERS = {
   'pyright',
   -- 'sourcekit',
   'templ',
-}
-
-add {
-  source = 'https://gitlab.com/schrieveslaach/sonarlint.nvim',
 }
 
 for _, lsp_server in pairs(LSP_SERVERS) do

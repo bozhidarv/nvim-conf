@@ -1,31 +1,3 @@
-local add = MiniDeps.add
-
-add {
-  source = 'OXY2DEV/markview.nvim',
-}
-
-add {
-  source = 'nvim-treesitter/nvim-treesitter',
-  -- Use 'master' while monitoring updates in 'main'
-  checkout = 'main',
-  monitor = 'main',
-  -- Perform action after every checkout
-  hooks = {
-    post_checkout = function()
-      vim.cmd 'TSUpdate'
-    end,
-  },
-  depends = {
-    'OXY2DEV/markview.nvim'
-  }
-}
-
-add {
-  source = 'nvim-treesitter/nvim-treesitter-textobjects',
-  checkout = 'main',
-  monitor = 'main',
-}
-
 require('nvim-treesitter-textobjects').setup {
   lookahead = true,
 }
@@ -106,10 +78,6 @@ end)
 vim.keymap.set({ 'n', 'x', 'o' }, '[c', function()
   require('nvim-treesitter-textobjects.move').goto_previous('@conditional.outer', 'textobjects')
 end)
-
-add {
-  source = 'nvim-treesitter/nvim-treesitter-context',
-}
 
 require('treesitter-context').setup {
   enable = true, -- Enable this plugin (Can be enabled/disabled later via commands)

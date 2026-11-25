@@ -21,8 +21,6 @@ if vim.fn.has 'win32' == 1 then
   for option, value in pairs(powershell_options) do
     vim.opt[option] = value
   end
-  --Fix for nvim not including diff and windows not having it in PATH
-  vim.g.undotree_DiffCommand = vim.fn.stdpath 'config' .. '\\bin\\diff.exe'
 end
 
 vim.o.background = 'dark'
@@ -47,16 +45,14 @@ if vim.fn.executable 'rg' then
   vim.o.grepformat = '%f:%l:%c:%m'
 end
 
--- Limit completion window height
-vim.opt.pumheight = 10
-vim.opt.omnifunc = 'v:lua.vim.lsp.omnifunc'
-
-vim.o.completeopt = 'menuone,menu,noinsert,popup,fuzzy,preview'
-
--- Sync clipboard between OS and Neovim.
---  Remove this option if you want your OS clipboard to remain independent.
---  See `:help 'clipboard'`
-vim.o.clipboard = 'unnamedplus'
+--#region Completion (see lua/custom/completion.lua)
+vim.o.pumheight = 10
+vim.o.completeopt = 'menuone,noinsert,popup,fuzzy'
+-- Auto popup while typing. Buffers with an LSP turn this off and use LSP completion instead.
+vim.o.autocomplete = true
+vim.o.autocompletedelay = 100
+vim.o.complete = '.^10,w^5,b^5,u^5'
+--#endregion
 
 -- Enable break indent
 vim.o.breakindent = true
@@ -77,9 +73,6 @@ vim.o.scrolloff = 10
 -- Decrease update time
 vim.o.updatetime = 1000
 
----FixCursorHold is dependancy of neotest
----@see https://github.com/antoinemadec/FixCursorHold.nvim
-vim.g.cursorhold_updatetime = 300
 vim.o.timeout = true
 vim.o.timeoutlen = 300
 
@@ -99,13 +92,11 @@ vim.bo.softtabstop = 2
 
 vim.opt.swapfile = false
 
--- ufo.nvim settings
+-- Folding
 vim.o.foldcolumn = '1' -- '0' is not bad
-vim.o.foldlevel = 99   -- Using ufo provider need a large value, feel free to decrease the value
+vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 vim.o.foldmethod = 'expr'
 -- Default to treesitter folding
 vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-
-vim.g.copilot_no_tab_map = true

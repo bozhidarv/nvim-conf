@@ -57,6 +57,30 @@ local function updateJdtConfigs()
   }
 end
 
+require('custom.completion').setup()
+
+--#region LSP progress (replaces fidget.nvim)
+-- Shown as native progress messages (see `:h progress-message`)
+vim.api.nvim_create_autocmd('LspProgress', {
+  group = vim.api.nvim_create_augroup('lsp-progress', { clear = true }),
+  callback = function(ev)
+    local value = ev.data.params.value
+    if type(value) ~= 'table' or not value.kind then
+      return
+    end
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    vim.api.nvim_echo({ { value.message or (value.kind == 'end' and 'done' or '') } }, false, {
+      id = 'lsp.' .. ev.data.client_id .. '.' .. tostring(ev.data.params.token),
+      kind = 'progress',
+      source = 'vim.lsp',
+      title = (client and client.name .. ': ' or '') .. (value.title or ''),
+      status = value.kind ~= 'end' and 'running' or 'success',
+      percent = value.percentage,
+    })
+  end,
+})
+--#endregion
+
 --#region LspAttach
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
@@ -161,13 +185,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
       })
     end
 
-    -- NOTE: How to add custom per lsp kind colors
-    -- if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_completion, event.buf) then
-    --   client.server_capabilities.completionProvider.triggerCharacters = vim.split('qwertyuiopasdfghjklzxcvbnm. ', '')
-    --   vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
-    --   vim.opt.omnifunc = 'v:lua.require("custom.omnifunc-enhanced").omnifunc'
-    --   vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get, { buffer = bufnr, desc = 'Activate completion' })
-    -- end
+    if client then
+      require('custom.completion').attach(client, bufnr)
+    end
 
     -- Prefer LSP folding if client supports it
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_foldingRange) then
