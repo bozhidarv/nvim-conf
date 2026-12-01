@@ -13,6 +13,7 @@
 --   <C-Space>  force LSP completion
 --   <A-Space>  buffer-word completion (<C-n>)
 --   <C-f>/<C-b> scroll the docs/signature window
+--   <C-l>/<C-h> jump to next/previous snippet tabstop (<Tab>/<S-Tab> defaults removed)
 
 local M = {}
 
@@ -143,7 +144,29 @@ local function scroll(key, lines)
   end
 end
 
+---Jump to the next/previous snippet tabstop if possible, otherwise run `fallback`.
+---@param direction 1|-1
+---@param fallback string|function Keys to feed, or a function to call
+function M.snippet_jump_or(direction, fallback)
+  return function()
+    if vim.snippet.active { direction = direction } then
+      vim.snippet.jump(direction)
+    elseif type(fallback) == 'function' then
+      fallback()
+    else
+      api.nvim_feedkeys(vim.keycode(fallback), 'n', false)
+    end
+  end
+end
+
 function M.setup()
+  -- Snippet jumps on <C-l>/<C-h> instead of the default <Tab>/<S-Tab>
+  for _, key in ipairs { '<Tab>', '<S-Tab>' } do
+    pcall(vim.keymap.del, { 'i', 's' }, key)
+  end
+  vim.keymap.set({ 'i', 's' }, '<C-l>', M.snippet_jump_or(1, '<C-l>'), { desc = 'Next snippet tabstop' })
+  vim.keymap.set({ 'i', 's' }, '<C-h>', M.snippet_jump_or(-1, '<C-h>'), { desc = 'Previous snippet tabstop' })
+
   vim.keymap.set('i', '<A-Space>', '<C-n>', { desc = 'Buffer word completion' })
   vim.keymap.set('i', '<C-f>', scroll('<C-f>', 4), { desc = 'Scroll docs down' })
   vim.keymap.set('i', '<C-b>', scroll('<C-b>', -4), { desc = 'Scroll docs up' })

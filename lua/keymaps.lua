@@ -164,15 +164,16 @@ if vim.g.noplugins ~= true then
   --#endregion
 
   --#region Multiplexer Navigation
-  vim.keymap.set('n', '<C-j>', ':SmartCursorMoveDown<CR>', { silent = true, desc = 'Navigate down' })
-  vim.keymap.set('n', '<C-k>', ':SmartCursorMoveUp<CR>', { silent = true, desc = 'Navigate up' })
-  vim.keymap.set('n', '<C-h>', ':SmartCursorMoveLeft<CR>', { silent = true, desc = 'Navigate left' })
-  vim.keymap.set('n', '<C-l>', ':SmartCursorMoveRight<CR>', { silent = true, desc = 'Navigate right' })
+  local smart_splits = require 'smart-splits'
+  vim.keymap.set('n', '<C-j>', smart_splits.move_cursor_down, { desc = 'Navigate down' })
+  vim.keymap.set('n', '<C-k>', smart_splits.move_cursor_up, { desc = 'Navigate up' })
+  vim.keymap.set('n', '<C-h>', smart_splits.move_cursor_left, { desc = 'Navigate left' })
+  vim.keymap.set('n', '<C-l>', smart_splits.move_cursor_right, { desc = 'Navigate right' })
 
-  vim.keymap.set('n', '<A-j>', ':SmartResizeDown<CR>', { silent = true, desc = 'Resize down' })
-  vim.keymap.set('n', '<A-k>', ':SmartResizeUp<CR>', { silent = true, desc = 'Resize up' })
-  vim.keymap.set('n', '<A-h>', ':SmartResizeLeft<CR>', { silent = true, desc = 'Resize left' })
-  vim.keymap.set('n', '<A-l>', ':SmartResizeRight<CR>', { silent = true, desc = 'Resize right' })
+  vim.keymap.set('n', '<A-j>', smart_splits.resize_down, { desc = 'Resize down' })
+  vim.keymap.set('n', '<A-k>', smart_splits.resize_up, { desc = 'Resize up' })
+  vim.keymap.set('n', '<A-h>', smart_splits.resize_left, { desc = 'Resize left' })
+  vim.keymap.set('n', '<A-l>', smart_splits.resize_right, { desc = 'Resize right' })
   --#endregion
 
   --#region neotest

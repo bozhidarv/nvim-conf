@@ -47,7 +47,8 @@ vim.pack.add {
   gh 'stevearc/oil.nvim',
   gh 'stevearc/quicker.nvim',
   gh 'otavioschwanck/arrow.nvim',
-  gh 'mrjones2014/smart-splits.nvim',
+  gh 'smart-splits-nvim/backend-tmux',
+  gh 'smart-splits-nvim/smart-splits.nvim',
   gh 'DrKJeff16/project.nvim',
 
   -- Treesitter
@@ -75,6 +76,7 @@ vim.pack.add {
   'https://codeberg.org/mfussenegger/nvim-dap',
   gh 'rcarriga/nvim-dap-ui',
   gh 'theHamsta/nvim-dap-virtual-text',
+  gh 'leoluz/nvim-dap-go',
 
   -- Testing
   gh 'vim-test/vim-test',

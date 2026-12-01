@@ -5,7 +5,6 @@ vim.g.maplocalleader = ' '
 vim.opt.clipboard = 'unnamedplus'
 vim.opt.hidden = true
 
-vim.g.transparent_enabled = false
 
 -- Set terminal to pwsh for windows
 if vim.fn.has 'win32' == 1 then

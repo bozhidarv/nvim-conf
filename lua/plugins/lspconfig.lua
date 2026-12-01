@@ -18,7 +18,7 @@ local LSP_SERVERS = {
   'cmake',
   'ols',
   -- 'pylsp',
-  'pyright',
+  'basedpyright',
   -- 'sourcekit',
   'templ',
 }

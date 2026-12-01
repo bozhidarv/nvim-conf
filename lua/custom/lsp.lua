@@ -122,7 +122,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', '<leader>ck', vim.lsp.buf.hover, { buffer = bufnr, desc = 'Hover Documentation' })
 
     vim.keymap.set('n', '<leader>ch', vim.lsp.buf.signature_help, { buffer = bufnr, desc = 'Signature Documentation' })
-    vim.keymap.set('i', '<C-h>', vim.lsp.buf.signature_help, { buffer = bufnr, desc = 'Signature Documentation' })
+    vim.keymap.set(
+      'i',
+      '<C-h>',
+      require('custom.completion').snippet_jump_or(-1, vim.lsp.buf.signature_help),
+      { buffer = bufnr, desc = 'Previous snippet tabstop / Signature Documentation' }
+    )
 
     -- Lesser used LSP functionality
     vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, { buffer = bufnr, desc = '[G]oto [D]eclaration' })

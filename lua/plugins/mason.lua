@@ -12,7 +12,7 @@ local PACKAGES = {
   'typescript-language-server',
   'gopls',
   'python-lsp-server',
-  'pyright',
+  'basedpyright',
   -- 'zls',
   'clangd',
   'ltex-ls-plus',
